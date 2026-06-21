@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 246 245 241;        /* paper white, cool-toned */
+  --panel: 255 255 255;
+  --panel-raised: 250 249 246;
+  --ink: 21 23 31;
+  --ink-soft: 90 93 105;
+  --border: 222 220 213;
+  --muted: 120 122 132;
+}
+
+.dark {
+  --canvas: 11 13 18;           /* near-black ink */
+  --panel: 20 23 31;
+  --panel-raised: 26 30 40;
+  --ink: 240 241 244;
+  --ink-soft: 168 171 184;
+  --border: 41 45 58;
+  --muted: 130 134 148;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas text-ink font-body antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background-color: #ffb02055;
+}
+
+/* Sprocket-hole pattern for the dropzone, evoking a film strip / tape reel */
+.sprocket-edge {
+  background-image: radial-gradient(circle, rgb(var(--border)) 1.5px, transparent 1.6px);
+  background-size: 14px 14px;
+  background-position: center;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar, kept subtle */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
